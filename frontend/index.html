@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Dock List</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header show" id="navbar">
+  <div class="container header-flex">
+    <h1 class="logo">RajasthanHealthCare</h1>
+
+   <nav class="nav">
+  <a href="doctors/doctors.html">Find Doctors</a>
+  <a href="hospital/hospital.html">Find Hospitals</a>
+  <a href="#">Find Clinics</a>
+  <a href="#">Find Labs</a>
+</nav>
+
+    <button class="btn-primary">Login / Signup</button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-content">
+    <h2>Find Doctors in Rajasthan</h2>
+    <p>Connecting you to the best healthcare providers in your city</p>
+
+    <div class="search-bar">
+      <input type="text" id="citySearchInput" placeholder="Search city (Jaipur, Kota, Udaipur...)" />
+      <button id="citySearchBtn"><i class="fa fa-search"></i></button>
+    </div>
+
+    <!-- 🔽 SEARCH RESULTS (NO WHITE BG) -->
+    <div id="hospitalResults" class="hospital-results-grid"></div>
+
+  </div>
+</section>
+
+<!-- ================= MAIN OPTIONS ================= -->
+<section class="main-options">
+  <div class="options-grid">
+
+
+    <a href="doctors/doctors.html" style="text-decoration:none;color:inherit;">
+  <div class="square-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/387/387561.png">
+    <h3>Find Doctors Near You</h3>
+    <p>Verified doctors across Rajasthan</p>
+  </div>
+</a>
+
+    <div class="square-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/2966/2966487.png">
+      <h3>Lab Tests</h3>
+      <p>Trusted diagnostic centers</p>
+    </div>
+
+    <a href="hospital/hospital.html" style="text-decoration:none;color:inherit;">
+  <div class="square-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/2966/2966478.png">
+    <h3>Hospitals</h3>
+    <p>Safe and certified surgery care</p>
+  </div>
+</a>
+
+  </div>
+</section>
+
+<!-- ================= SPECIALTY SLIDER (RESTORED) ================= -->
+<section class="specialty-slider">
+  <div class="slider-header">
+    <h2>Find Doctors in Top Specialties</h2>
+  </div>
+
+  <div class="slider-wrapper">
+    <div class="slider-track">
+
+      <div class="specialty-card"><div class="icon-box"><i class="fa-solid fa-tooth"></i></div><h4>Dentist</h4></div>
+      <div class="specialty-card"><div class="icon-box"><i class="fa-solid fa-person-pregnant"></i></div><h4>Gynecologist</h4></div>
+      <div class="specialty-card"><div class="icon-box"><i class="fa-solid fa-apple-whole"></i></div><h4>Dietitian</h4></div>
+      <div class="specialty-card"><div class="icon-box"><i class="fa-solid fa-dumbbell"></i></div><h4>Physiotherapist</h4></div>
+      <div class="specialty-card"><div class="icon-box"><i class="fa-solid fa-user-doctor"></i></div><h4>Surgeon</h4></div>
+      <div class="specialty-card"><div class="icon-box"><i class="fa-solid fa-bone"></i></div><h4>Orthopedist</h4></div>
+      <div class="specialty-card"><div class="icon-box"><i class="fa-solid fa-stethoscope"></i></div><h4>Physician</h4></div>
+      <div class="specialty-card"><div class="icon-box"><i class="fa-solid fa-notes-medical"></i></div><h4>Gastroenterologist</h4></div>
+
+    </div>
+  </div>
+</section>
+<!-- ================= LATEST NEWS ================= -->
+
+<section class="health-news-section">
+
+  <!-- Arrow + Title -->
+  <div class="news-header">
+    <span class="arrow-up">↑</span>
+    <h2 class="health-news-title">Latest Health Updates</h2>
+  </div>
+
+  <!-- Headlines Slider -->
+  <div class="news-slider">
+    <div id="newsText" class="news-text">
+      Loading health updates...
+    </div>
+  </div>
+
+  <!-- Read More -->
+  <div class="read-more-box">
+    <a id="readMoreLink" href="#" target="_blank">Read Know More</a>
+  </div>
+
+</section>
+
+<!-- ================= ARTICLES IMAGE BG BLOCK (RESTORED) ================= -->
+<section class="articles-preview">
+  <div class="articles-bg-box">
+
+    <div class="articles-container">
+
+      <div class="articles-text">
+        <h2>Read Health Articles by Experts</h2>
+        <p>
+          Get trusted health information, tips, medical guides, wellness articles,
+          and awareness content written by verified healthcare professionals across Rajasthan.
+        </p>
+
+        <ul>
+          <li>✔ Daily health tips</li>
+          <li>✔ Disease awareness</li>
+          <li>✔ Nutrition & fitness guides</li>
+          <li>✔ Mental health articles</li>
+          <li>✔ Women's health & pregnancy</li>
+        </ul>
+
+       <a href="articles.html" class="read-articles-btn">
+  <span>📚 Read All Articles</span>
+  <i class="fa-solid fa-arrow-right"></i>
+</a>
+      </div>
+
+      <div class="articles-images">
+  <div class="article-img-card">
+    <img src="img1.jpg" alt="Health article image 1">
+  </div>
+
+  <div class="article-img-card">
+    <img src="img2.jpg" alt="Health article image 2">
+  </div> 
+</div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <p>© 2026 RajasthanCare — Rajasthan Government Digital Healthcare Initiative</p>
+</footer>
+
+<!-- ================= JS ================= -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const searchBtn = document.getElementById("citySearchBtn");
+  const input = document.getElementById("citySearchInput");
+  const resultsBox = document.getElementById("hospitalResults");
+
+  searchBtn.addEventListener("click", searchHospitals);
+
+  async function searchHospitals(){
+    const city = input.value.trim();
+    if(city === "") return alert("Please enter a city name");
+
+    resultsBox.innerHTML = "<p style='text-align:center;color:white;'>Searching...</p>";
+
+    try{
+      const res = await fetch("http://127.0.0.1:8001/search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ city })
+      });
+
+      const data = await res.json();
+      resultsBox.innerHTML = "";
+
+      if(!data.hospitals?.data?.length){
+        resultsBox.innerHTML = "<p style='text-align:center;color:white;'>No hospitals found</p>";
+        return;
+      }
+
+      data.hospitals.data.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "hospital-card";
+        card.innerHTML = `
+          <h3>${item.Hospital || "Hospital Name"}</h3>
+          <p><b>City:</b> ${item.City || city}</p>
+          <p><b>State:</b> ${item.State || "Rajasthan"}</p>
+          <p><b>Type:</b> ${item.Type || "Government"}</p>
+        `;
+        resultsBox.appendChild(card);
+      });
+
+    }catch(err){
+      resultsBox.innerHTML = "<p style='color:red;text-align:center;'>Server error</p>";
+      console.error(err);
+    }
+  }
+
+});
+</script>
+<script>
+async function loadNews(){
+  try{
+    const res = await fetch("http://127.0.0.1:8001/news");
+    const data = await res.json();
+
+    const container = document.getElementById("newsContainer");
+    container.innerHTML = "";
+
+    data.forEach(item=>{
+      const card = document.createElement("div");
+      card.className = "news-card";
+      card.innerHTML = `
+        <h3>${item.title}</h3>
+        <p>${item.description}</p>
+        <div class="news-date">📅 ${item.date}</div>
+      `;
+      container.appendChild(card);
+    });
+
+  }catch(err){
+    console.log(err);
+  }
+}
+
+loadNews();
+</script>
+<script src="main.js"></script>
+</body>
+</html>

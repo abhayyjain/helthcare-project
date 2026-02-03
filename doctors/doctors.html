@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rajasthan Hospital Search</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    /* ===== DOCTOR CARD ===== */
+.doctor-card{
+  background:#ffffff;
+  border-radius:18px;
+  padding:22px 20px;
+  box-shadow:0 15px 35px rgba(0,0,0,.18);
+  animation:cardFade .6s ease forwards;
+  opacity:0;
+  transform:translateY(30px);
+  position:relative;
+  overflow:hidden;
+}
+
+/* Animation */
+@keyframes cardFade{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* Hover effect */
+.doctor-card:hover{
+  transform:translateY(-8px) scale(1.02);
+  transition:.35s ease;
+}
+
+/* Name */
+.doctor-name{
+  font-size:18px;
+  font-weight:600;
+  color:#004d40;
+  margin-bottom:12px;
+}
+
+/* Info rows */
+.info-row{
+  display:flex;
+  justify-content:space-between;
+  font-size:14px;
+  padding:6px 0;
+  border-bottom:1px dashed #ddd;
+}
+
+.info-row:last-child{
+  border-bottom:none;
+}
+
+.label{
+  font-weight:500;
+  color:#555;
+}
+
+.value{
+  font-weight:500;
+  color:#111;
+}
+    /* ===== HERO IMAGE AREA ===== */
+.hero-bg{
+  background-image: url("hospital.jpg");
+  background-size: cover;
+  background-position: center;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-overlay{
+  width: 100%;
+  height: 100%;
+  background: rgba(0,121,107,0.85); /* green overlay */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 30px;
+}
+/* ===== AUTOCOMPLETE ===== */
+.suggestions-box{
+  position:absolute;
+  top:55px;
+  left:50%;
+  transform:translateX(-50%);
+  width:320px;
+  background:#fff;
+  border-radius:15px;
+  box-shadow:0 15px 30px rgba(0,0,0,.2);
+  overflow:hidden;
+  display:none;
+  animation:fadeIn .25s ease;
+  z-index:99;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translate(-50%,10px)}
+  to{opacity:1;transform:translate(-50%,0)}
+}
+
+.suggestion{
+  padding:12px 18px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.suggestion:hover{
+  background:#ffab00;
+  color:#000;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+/* ===== BACKGROUND ===== */
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#004d40,#00796b,#26a69a);
+  background-size:400% 400%;
+  animation:bgMove 12s ease infinite;
+  color:#333;
+}
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* ===== HEADER ===== */
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  padding:20px;
+  text-align:center;
+  font-size:28px;
+  color:#fff;
+  backdrop-filter:blur(10px);
+  background:rgba(0,0,0,.25);
+  letter-spacing:1px;
+}
+
+/* ===== SEARCH ===== */
+.search-box{
+  display:flex;
+  justify-content:center;
+  margin:30px;
+}
+.search-box input{
+  width:300px;
+  padding:14px;
+  border:none;
+  border-radius:30px 0 0 30px;
+  outline:none;
+}
+.search-box button{
+  padding:14px 25px;
+  border:none;
+  border-radius:0 30px 30px 0;
+  background:#ffab00;
+  cursor:pointer;
+  font-weight:600;
+  transition:.3s;
+}
+.search-box button:hover{
+  background:#ffc400;
+  transform:scale(1.05);
+}
+
+/* ===== CITY SLIDER ===== */
+.city-slider{
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  padding:15px 20px;
+  scrollbar-width:none;
+}
+.city-slider::-webkit-scrollbar{display:none}
+.city-slider button{
+  padding:10px 18px;
+  border:none;
+  border-radius:20px;
+  background:rgba(255,255,255,.2);
+  color:#fff;
+  cursor:pointer;
+  backdrop-filter:blur(6px);
+  transition:.3s;
+}
+.city-slider button:hover{
+  background:#ffab00;
+  color:#000;
+  transform:translateY(-3px);
+}
+
+/* ===== RESULTS GRID ===== */
+#results{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+  padding:40px;
+}
+
+/* ===== CARD ===== */
+.card{
+  background:#ffffff;
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,.2);
+  transform:translateY(40px);
+  opacity:0;
+  animation:cardIn .6s ease forwards;
+  position:relative;
+  overflow:hidden;
+}
+@keyframes cardIn{
+  to{transform:translateY(0);opacity:1}
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(255,171,0,.15),transparent);
+  transform:translateX(-100%);
+}
+.card:hover::before{
+  transform:translateX(100%);
+  transition:1s;
+}
+.card h3{
+  color:#004d40;
+  margin-bottom:8px;
+}
+.card p{
+  font-size:14px;
+  margin-bottom:6px;
+}
+.card:hover{
+  transform:translateY(-8px) scale(1.02);
+  transition:.4s;
+}
+
+/* ===== LOADING ===== */
+.loading{
+  color:#fff;
+  font-size:20px;
+  text-align:center;
+  grid-column:1/-1;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:600px){
+  header{font-size:22px}
+  .search-box input{width:200px}
+}
+</style>
+</head>
+
+<body>
+
+<header>🏥 Rajasthan Hospital Explorer</header>
+
+<div class="search-box" style="position:relative;">
+  <input id="cityInput" placeholder="Search your city" autocomplete="off">
+  <button onclick="searchCity()">Explore</button>
+
+  <!-- 🔽 Suggestions -->
+  <div id="suggestions" class="suggestions-box"></div>
+</div>
+
+<div class="city-slider" id="citySlider"></div>
+
+<div id="results"></div>
+
+<script>
+const cities=[
+"Ajmer","Alwar","Banswara","Baran","Barmer","Bharatpur","Bhilwara",
+"Bikaner","Bundi","Chittorgarh","Churu","Dausa","Dholpur","Dungarpur",
+"Hanumangarh","Jaipur","Jaisalmer","Jalore","Jhalawar","Jhunjhunu",
+"Jodhpur","Karauli","Kota","Nagaur","Pali","Pratapgarh","Rajsamand",
+"Sawai Madhopur","Sikar","Sirohi","Sri Ganganagar","Tonk","Udaipur"
+];
+
+const slider=document.getElementById("citySlider");
+const results=document.getElementById("results");
+const cityInput=document.getElementById("cityInput");
+
+/* ===== CITY SLIDER ===== */
+cities.forEach(c=>{
+  const b=document.createElement("button");
+  b.textContent=c;
+  b.onclick=()=>fetchDoctors(c);
+  slider.appendChild(b);
+});
+
+/* ===== SEARCH ===== */
+function searchCity(){
+  const city=cityInput.value.trim();
+  if(!city)return alert("Enter city name");
+  fetchDoctors(city);
+}
+
+/* ===== FETCH DOCTORS ===== */
+async function fetchDoctors(city){
+  results.innerHTML="<div class='loading'>Loading doctors...</div>";
+  try{
+    const res=await fetch("http://127.0.0.1:8005/search",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({city})
+    });
+
+    const data=await res.json();
+    renderDoctors(data,city);
+
+  }catch{
+    results.innerHTML="<p style='color:red'>Server Error</p>";
+  }
+}
+
+/* ===== RENDER DOCTOR CARDS ===== */
+function renderDoctors(data,city){
+  results.innerHTML="";
+
+  if(!data || !data.length){
+    results.innerHTML=`<p class="loading">No doctors found in ${city}</p>`;
+    return;
+  }
+
+  data.forEach((d,i)=>{
+    const card=document.createElement("div");
+    card.className="doctor-card";
+    card.style.animationDelay=`${i*0.05}s`;
+
+    card.innerHTML=`
+      <div class="doctor-name">${d.Name}</div>
+
+      <div class="info-row">
+        <span class="label">DOB</span>
+        <span class="value">${d.DOB}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">Gender</span>
+        <span class="value">${d.Gender}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">City</span>
+        <span class="value">${d.District || city}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">Location</span>
+        <span class="value">${d.Block}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">Hospital</span>
+        <span class="value">${d.Center}</span>
+      </div>
+    `;
+    results.appendChild(card);
+  });
+}
+
+/* ===== AUTOCOMPLETE ===== */
+const input=document.getElementById("cityInput");
+const suggestions=document.getElementById("suggestions");
+
+input.addEventListener("input",()=>{
+  const value=input.value.toLowerCase();
+  suggestions.innerHTML="";
+
+  if(!value){
+    suggestions.style.display="none";
+    return;
+  }
+
+  const matches=cities.filter(c=>c.toLowerCase().startsWith(value));
+  if(!matches.length){
+    suggestions.style.display="none";
+    return;
+  }
+
+  matches.forEach(city=>{
+    const div=document.createElement("div");
+    div.className="suggestion";
+    div.textContent=city;
+    div.onclick=()=>{
+      input.value=city;
+      suggestions.style.display="none";
+      fetchDoctors(city);
+    };
+    suggestions.appendChild(div);
+  });
+
+  suggestions.style.display="block";
+});
+
+/* ===== CLICK OUTSIDE ===== */
+document.addEventListener("click",e=>{
+  if(!e.target.closest(".search-box")){
+    suggestions.style.display="none";
+  }
+});
+</script>
+
+
+</body>
+</html>

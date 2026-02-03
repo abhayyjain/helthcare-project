@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Articles | RajasthanCare</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:linear-gradient(180deg,#f8fafc,#eef2f7);
+  color:#0f172a;
+}
+
+/* ================= HEADER (SAME AS MAIN PAGE) ================= */
+.header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  background:#004d40;
+  z-index:9999;
+  box-shadow:0 6px 20px rgba(0,0,0,.25);
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:0 20px;
+}
+
+.header-flex{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:70px;
+}
+
+.logo{
+  color:#fff;
+  font-size:26px;
+  font-weight:700;
+}
+
+.nav{
+  display:flex;
+  gap:26px;
+}
+
+.nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav a:hover{
+  color:#ffcc00;
+}
+
+.btn-primary{
+  background:#ff7a00;
+  color:#fff;
+  border:none;
+  padding:10px 22px;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* ================= PROGRESS BAR ================= */
+#progress{
+  position:fixed;
+  top:0;
+  left:0;
+  height:4px;
+  width:0%;
+  background:linear-gradient(90deg,#6366f1,#22c55e);
+  z-index:10000;
+}
+
+/* ================= ARTICLES GRID ================= */
+.articles-grid{
+  margin-top:110px; /* HEADER OFFSET */
+  padding:60px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:45px;
+}
+
+.article-card{
+  background:#fff;
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.15);
+  transform:translateY(40px);
+  opacity:0;
+  transition:.6s;
+}
+
+.article-card.show{
+  transform:translateY(0);
+  opacity:1;
+}
+
+.article-card:hover{
+  transform:translateY(-15px) scale(1.02);
+}
+
+.article-card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  transition:1s;
+}
+
+.article-card:hover img{
+  transform:scale(1.1);
+}
+
+.badge{
+  position:absolute;
+  margin:18px;
+  background:#22c55e;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.article-content{
+  padding:26px;
+}
+
+.article-content h3{
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+.article-content p{
+  font-size:14px;
+  opacity:.75;
+  margin-bottom:18px;
+}
+
+.read-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 22px;
+  border-radius:30px;
+  background:#6366f1;
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  transition:.4s;
+}
+
+.read-btn:hover{
+  background:#22c55e;
+  color:#000;
+  transform:translateX(6px);
+}
+
+/* ================= CATEGORIES ================= */
+.categories{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  flex-wrap:wrap;
+  padding:60px 20px;
+}
+
+.categories button{
+  padding:14px 28px;
+  border:none;
+  border-radius:40px;
+  background:#fff;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 12px 30px rgba(0,0,0,.12);
+  transition:.4s;
+}
+
+.categories button.active,
+.categories button:hover{
+  background:#6366f1;
+  color:#fff;
+  transform:translateY(-6px);
+}
+
+/* ================= SEARCH (BOTTOM) ================= */
+.search-zone{
+  padding:100px 30px;
+  background:#020617;
+  color:#fff;
+  text-align:center;
+}
+
+.search-zone h2{
+  font-size:32px;
+  margin-bottom:25px;
+}
+
+.search-box{
+  max-width:420px;
+  margin:auto;
+  position:relative;
+}
+
+.search-box input{
+  width:100%;
+  padding:18px 26px;
+  border-radius:40px;
+  border:none;
+  font-size:15px;
+}
+
+.suggestions{
+  position:absolute;
+  top:60px;
+  left:0;
+  right:0;
+  background:#fff;
+  color:#000;
+  border-radius:20px;
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+
+.suggestions div{
+  padding:14px 20px;
+  cursor:pointer;
+}
+
+.suggestions div:hover{
+  background:#6366f1;
+  color:#fff;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+  background:#020617;
+  color:#fff;
+  text-align:center;
+  padding:30px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="progress"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="container header-flex">
+    <h1 class="logo">RajasthanCare</h1>
+
+    <nav class="nav">
+      <a href="../doctors/doctors.html">Find Doctors</a>
+      <a href="../hospital/hospital.html">Find Hospitals</a>
+      <a href="#">Find Clinics</a>
+      <a href="#">Find Labs</a>
+    </nav>
+
+    <button class="btn-primary">Login / Signup</button>
+  </div>
+</header>
+
+<section class="articles-grid" id="grid"></section>
+
+<section class="categories">
+  <button class="active">All</button>
+  <button>Fitness</button>
+  <button>Mental Health</button>
+  <button>Women's Health</button>
+  <button>Diseases</button>
+</section>
+
+<section class="search-zone">
+  <h2>Search Health Topics</h2>
+  <div class="search-box">
+    <input id="searchInput" placeholder="Search diseases, tips, wellness…">
+    <div class="suggestions" id="suggestions"></div>
+  </div>
+</section>
+
+<footer class="footer">
+© 2026 RajasthanCare — Digital Healthcare Initiative
+</footer>
+
+<script>
+const articles=[
+{title:"Healthy Heart Habits",cat:"Fitness",desc:"Doctor approved heart routines.",img:"https://images.unsplash.com/photo-1576765607924-b8b6b2f0c1d5",time:"5 min"},
+{title:"Depression & Anxiety",cat:"Mental Health",desc:"Symptoms & expert care.",img:"https://images.unsplash.com/photo-1526256262350-7da7584cf5eb",time:"7 min"},
+{title:"Pregnancy Nutrition",cat:"Women's Health",desc:"Mother & baby nutrition.",img:"https://images.unsplash.com/photo-1544025162-d76694265947",time:"6 min"},
+{title:"Prevent Diabetes",cat:"Diseases",desc:"Control sugar naturally.",img:"https://images.unsplash.com/photo-1580281657521-7d0c1f2b9f45",time:"4 min"}
+];
+
+const grid=document.getElementById("grid");
+const search=document.getElementById("searchInput");
+const sug=document.getElementById("suggestions");
+
+function render(list){
+  grid.innerHTML="";
+  list.forEach((a,i)=>{
+    const c=document.createElement("div");
+    c.className="article-card";
+    c.innerHTML=`
+      <span class="badge">${a.time}</span>
+      <img src="${a.img}">
+      <div class="article-content">
+        <h3>${a.title}</h3>
+        <p>${a.desc}</p>
+        <a class="read-btn">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+      </div>`;
+    grid.appendChild(c);
+    setTimeout(()=>c.classList.add("show"),i*120);
+  });
+}
+render(articles);
+
+document.querySelectorAll(".categories button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll(".categories button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    if(b.textContent==="All") render(articles);
+    else render(articles.filter(a=>a.cat===b.textContent));
+  };
+});
+
+search.oninput=()=>{
+  const v=search.value.toLowerCase();
+  if(!v){sug.innerHTML="";render(articles);return;}
+  const matches=articles.filter(a=>a.title.toLowerCase().includes(v));
+  sug.innerHTML=matches.map(m=>`<div>${m.title}</div>`).join("");
+  render(matches);
+};
+
+window.addEventListener("scroll",()=>{
+  document.getElementById("progress").style.width=
+  (scrollY/(document.body.scrollHeight-innerHeight))*100+"%";
+});
+</script>
+
+</body>
+</html>
